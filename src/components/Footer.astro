@@ -1,0 +1,77 @@
+---
+const year = new Date().getFullYear();
+---
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <p class="footer-title">Smith &amp; Sons</p>
+        <p class="muted">Family-run Coventry plumbers since 1978. Gas Safe registered.</p>
+        <p class="muted small">Gas Safe No. 123456 (placeholder)</p>
+      </div>
+      <div>
+        <p class="footer-title">Contact</p>
+        <p><a href="tel:+442476123456">024 7612 3456</a></p>
+        <p><a href="mailto:hello@smithandsons.example">hello@smithandsons.example</a></p>
+        <p class="muted">Unit 4, Far Gosford Business Park,<br/>Coventry CV1 5DZ</p>
+      </div>
+      <div>
+        <p class="footer-title">Hours</p>
+        <p>Mon–Fri: 7:00 – 19:00</p>
+        <p>Saturday: 8:00 – 16:00</p>
+        <p class="muted">24/7 emergency callouts</p>
+      </div>
+      <div>
+        <p class="footer-title">Site</p>
+        <p><a href="/">Home</a></p>
+        <p><a href="/contact">Contact</a></p>
+      </div>
+    </div>
+    <div class="footer-bar">
+      <p>© {year} Smith &amp; Sons Plumbing Ltd. All rights reserved.</p>
+      <p class="muted small">Fictional company — site for demo purposes.</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--navy-900);
+    color: rgba(255,255,255,0.85);
+    padding-block: var(--s-7);
+    margin-top: var(--s-8);
+  }
+  .site-footer a { color: var(--white); }
+  .site-footer a:hover { color: var(--accent); }
+  .footer-grid {
+    display: grid;
+    gap: var(--s-5);
+    grid-template-columns: 1fr;
+  }
+  @media (min-width: 600px) {
+    .footer-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+  @media (min-width: 900px) {
+    .footer-grid { grid-template-columns: repeat(4, 1fr); gap: var(--s-6); }
+  }
+  .footer-title {
+    font-weight: 700;
+    color: var(--white);
+    margin-bottom: var(--s-2);
+    letter-spacing: 0.02em;
+  }
+  .muted { color: rgba(255,255,255,0.65); }
+  .small { font-size: var(--fs-small); }
+  .footer-bar {
+    margin-top: var(--s-6);
+    padding-top: var(--s-4);
+    border-top: 1px solid rgba(255,255,255,0.12);
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-1);
+    justify-content: space-between;
+  }
+  @media (min-width: 600px) {
+    .footer-bar { flex-direction: row; align-items: center; }
+  }
+</style>

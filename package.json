@@ -1,0 +1,20 @@
+{
+  "name": "smith-and-sons-plumbing",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Smith & Sons — Coventry plumbing services. Two-page Astro site, mobile-first, Cloudflare Pages ready.",
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "astro": "astro"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "astro": "^5.0.0"
+  }
+}

@@ -1,0 +1,63 @@
+---
+interface Props {
+  title: string;
+  description: string;
+  icon: 'flame' | 'wrench' | 'bath' | 'drop' | 'pipe' | 'flow';
+}
+const { title, description, icon } = Astro.props;
+---
+<article class="card card--hover service">
+  <div class="service__icon" aria-hidden="true">
+    {icon === 'flame' && (
+      <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+        <path d="M12 2s4 5 4 9a4 4 0 0 1-8 0c0-1.5.6-2.7 1.5-3.5C8 9 7 11 7 13a5 5 0 0 0 10 0c0-4-3-7-5-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    )}
+    {icon === 'wrench' && (
+      <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+        <path d="M14.7 6.3a4 4 0 0 1 5 5l-9.3 9.3a2 2 0 0 1-2.8-2.8l9.3-9.3a4 4 0 0 1-2.2-2.2Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    )}
+    {icon === 'bath' && (
+      <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+        <path d="M3 12h18v3a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4v-3Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M7 12V6a2 2 0 0 1 4 0" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M5 19v2M19 19v2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    )}
+    {icon === 'drop' && (
+      <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+        <path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11Z" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+      </svg>
+    )}
+    {icon === 'pipe' && (
+      <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+        <path d="M3 8h6a3 3 0 0 1 3 3v2a3 3 0 0 0 3 3h6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <rect x="2" y="6" width="4" height="4" stroke="currentColor" stroke-width="1.6"/>
+        <rect x="18" y="14" width="4" height="4" stroke="currentColor" stroke-width="1.6"/>
+      </svg>
+    )}
+    {icon === 'flow' && (
+      <svg viewBox="0 0 24 24" fill="none" width="28" height="28">
+        <path d="M4 7c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M4 13c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+        <path d="M4 19c2 0 2 2 4 2s2-2 4-2 2 2 4 2 2-2 4-2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </svg>
+    )}
+  </div>
+  <h3 class="service__title">{title}</h3>
+  <p class="service__desc">{description}</p>
+</article>
+
+<style>
+  .service { display: flex; flex-direction: column; gap: var(--s-3); height: 100%; }
+  .service__icon {
+    width: 48px; height: 48px;
+    display: inline-flex; align-items: center; justify-content: center;
+    background: var(--navy-50);
+    color: var(--navy-700);
+    border-radius: var(--r-md);
+  }
+  .service__title { font-size: 1.15rem; }
+  .service__desc { color: var(--muted); }
+</style>

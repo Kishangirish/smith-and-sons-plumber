@@ -1,0 +1,123 @@
+---
+// Demo-only contact form. Validates client-side and shows a success panel.
+// To wire to a real backend, replace the submit handler below: POST to
+// Web3Forms (https://web3forms.com) or a Cloudflare Pages Function at /api/contact.
+---
+<div class="contact-form-wrap">
+  <form id="contact-form" class="contact-form stack-lg" novalidate>
+    <div class="field">
+      <label for="cf-name">Your name</label>
+      <input id="cf-name" name="name" type="text" class="input" placeholder="Jane Smith" required minlength="2" autocomplete="name" />
+    </div>
+
+    <div class="row">
+      <div class="field">
+        <label for="cf-email">Email</label>
+        <input id="cf-email" name="email" type="email" class="input" placeholder="you@example.com" required autocomplete="email" />
+      </div>
+      <div class="field">
+        <label for="cf-phone">Phone <span class="hint">(optional)</span></label>
+        <input id="cf-phone" name="phone" type="tel" class="input" placeholder="07xxx xxxxxx" autocomplete="tel" />
+      </div>
+    </div>
+
+    <div class="field">
+      <label for="cf-message">How can we help?</label>
+      <textarea id="cf-message" name="message" class="textarea" placeholder="Briefly describe the issue — boiler, leak, blocked drain…" required minlength="10"></textarea>
+    </div>
+
+    <!-- Honeypot: if filled, the form is silently rejected -->
+    <div class="hp" aria-hidden="true">
+      <label for="cf-website">Leave this field empty</label>
+      <input id="cf-website" name="website" type="text" tabindex="-1" autocomplete="off" />
+    </div>
+
+    <p id="cf-error" class="form-error" role="alert" hidden></p>
+
+    <button type="submit" class="btn btn--accent">Send message</button>
+    <p class="hint">We'll reply within one working day. For emergencies, call <a href="tel:+442476123456">024 7612 3456</a>.</p>
+  </form>
+
+  <div id="contact-success" class="success-panel" role="status" hidden>
+    <div class="success-icon" aria-hidden="true">
+      <svg viewBox="0 0 24 24" width="32" height="32" fill="none">
+        <path d="M20 6 9 17l-5-5" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </div>
+    <h3>Thanks — message sent.</h3>
+    <p>We'll be in touch within one working day. For urgent jobs please call <a href="tel:+442476123456">024 7612 3456</a>.</p>
+  </div>
+</div>
+
+<script is:inline>
+  (function () {
+    var form = document.getElementById('contact-form');
+    var success = document.getElementById('contact-success');
+    var errorEl = document.getElementById('cf-error');
+    if (!form || !success || !errorEl) return;
+
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      errorEl.hidden = true;
+
+      // Honeypot check
+      var hp = form.querySelector('input[name="website"]');
+      if (hp && hp.value) {
+        // Silently pretend success.
+        form.hidden = true;
+        success.hidden = false;
+        return;
+      }
+
+      if (!form.checkValidity()) {
+        errorEl.textContent = 'Please complete the highlighted fields.';
+        errorEl.hidden = false;
+        var firstInvalid = form.querySelector(':invalid');
+        if (firstInvalid && typeof firstInvalid.focus === 'function') firstInvalid.focus();
+        return;
+      }
+
+      // Demo only: no network request.
+      // To send for real, replace this block with a fetch() to your endpoint.
+      form.hidden = true;
+      success.hidden = false;
+      success.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    });
+  })();
+</script>
+
+<style>
+  .contact-form-wrap { width: 100%; }
+  .contact-form .row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--s-4);
+  }
+  @media (min-width: 600px) {
+    .contact-form .row { grid-template-columns: 1fr 1fr; }
+  }
+  .form-error {
+    color: var(--danger);
+    background: #fdecea;
+    padding: var(--s-3) var(--s-4);
+    border-radius: var(--r-md);
+    border: 1px solid #f5c2bd;
+  }
+  .success-panel {
+    background: var(--navy-50);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: var(--s-6);
+    text-align: center;
+  }
+  .success-icon {
+    width: 56px; height: 56px;
+    margin: 0 auto var(--s-4);
+    border-radius: 999px;
+    background: var(--success);
+    color: var(--white);
+    display: flex; align-items: center; justify-content: center;
+  }
+  .success-panel h3 { color: var(--navy-900); }
+  .success-panel p { margin-top: var(--s-2); color: var(--muted); }
+</style>

@@ -1,0 +1,188 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Hero from '../components/Hero.astro';
+import ServiceCard from '../components/ServiceCard.astro';
+
+const services = [
+  { icon: 'flame', title: 'Emergency callouts', description: 'Burst pipes, no heating, no hot water — we aim to be on site within 60 minutes across Coventry.' },
+  { icon: 'wrench', title: 'Boiler repairs & servicing', description: 'Annual servicing, fault diagnosis and repairs for all major boiler brands. Gas Safe registered.' },
+  { icon: 'bath', title: 'Bathroom installations', description: 'Full bathroom design and fit. Tiling, plumbing and finishing handled by one trusted team.' },
+  { icon: 'drop', title: 'Leak detection', description: 'Non-invasive thermal and acoustic leak detection — find the problem before tearing up the floor.' },
+  { icon: 'pipe', title: 'Drain unblocking', description: 'Sinks, showers, toilets and external drains cleared with high-pressure jetting and CCTV survey.' },
+  { icon: 'flow', title: 'Power flushing', description: 'Restore central heating efficiency by clearing sludge and debris from your radiators and pipework.' },
+];
+
+const areas = [
+  'Earlsdon', 'Cheylesmore', 'Stoke', 'Radford', 'Foleshill',
+  'Tile Hill', 'Allesley', 'Binley', 'Whoberley', 'Coundon',
+  'Kenilworth', 'Bedworth', 'Nuneaton', 'Solihull (north)',
+];
+
+const testimonials = [
+  { quote: 'Boiler packed in on a Sunday night with a baby in the house. Smith & Sons were here by 8am Monday and had us back up and running by lunch. Fair price too.', name: 'Hannah R.', area: 'Earlsdon' },
+  { quote: 'Used them for a full bathroom refit. Tidy, polite, on schedule, and the work is genuinely beautiful. Couldn’t recommend more highly.', name: 'David P.', area: 'Cheylesmore' },
+  { quote: 'Found a slow leak under the kitchen floor without lifting a single tile. Saved us thousands. Proper professionals.', name: 'Aisha K.', area: 'Coundon' },
+];
+---
+<BaseLayout
+  title="Smith & Sons — Coventry's trusted plumbers since 1978"
+  description="Family-run Coventry plumbers. Boiler repairs, bathroom installations, leak detection and 24/7 emergency callouts. Gas Safe registered."
+  pathname="/"
+>
+  <Hero
+    eyebrow="Coventry · Since 1978"
+    title="Coventry's trusted plumbers — for over 45 years."
+    subtitle="Family-run, Gas Safe registered, fixed-price quotes. Whether it's a dripping tap, a dead boiler or a full bathroom refit, we'll have it sorted properly."
+    primaryHref="tel:+442476123456"
+    primaryLabel="Call 024 7612 3456"
+    secondaryHref="/contact"
+    secondaryLabel="Get a free quote"
+  />
+
+  <!-- Services -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What we do</span>
+        <h2>Plumbing &amp; heating, done properly.</h2>
+        <p class="lede">Every job — large or small — comes with a fixed quote, a tidy worksite, and a one-year workmanship guarantee.</p>
+      </div>
+      <div class="grid grid--services" style={`margin-top: var(--s-6);`}>
+        {services.map((s) => (
+          <ServiceCard icon={s.icon as any} title={s.title} description={s.description} />
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Why us -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Why Smith &amp; Sons</span>
+        <h2>Three generations of Coventry plumbers.</h2>
+      </div>
+      <div class="grid grid--why" style={`margin-top: var(--s-6);`}>
+        <div class="why">
+          <div class="why__num">01</div>
+          <h3>Gas Safe registered</h3>
+          <p>Every gas engineer on the team carries a current Gas Safe ID — happy to show it on the doorstep.</p>
+        </div>
+        <div class="why">
+          <div class="why__num">02</div>
+          <h3>Fixed-price quotes</h3>
+          <p>You'll know what the job costs before we start. No "while we're here" surcharges, no surprises on the invoice.</p>
+        </div>
+        <div class="why">
+          <div class="why__num">03</div>
+          <h3>45+ years local</h3>
+          <p>Founded in Earlsdon in 1978 by Bill Smith. Still family-run. Still answering the phone ourselves.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Areas covered -->
+  <section class="section">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">Service area</span>
+        <h2>Covering Coventry &amp; surrounding towns.</h2>
+        <p class="lede">If you're inside the ring road, on the outskirts, or in a nearby town, we'll be with you. Common areas include:</p>
+      </div>
+      <ul class="areas" aria-label="Areas covered">
+        {areas.map((a) => <li>{a}</li>)}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Testimonials -->
+  <section class="section section--soft">
+    <div class="container">
+      <div class="section-head">
+        <span class="eyebrow">What our customers say</span>
+        <h2>Local people, real jobs.</h2>
+      </div>
+      <div class="grid grid--testimonials" style={`margin-top: var(--s-6);`}>
+        {testimonials.map((t) => (
+          <figure class="card testimonial">
+            <div class="stars" aria-label="5 out of 5 stars">★★★★★</div>
+            <blockquote>{t.quote}</blockquote>
+            <figcaption>— {t.name}, {t.area}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Final CTA -->
+  <section class="section section--navy">
+    <div class="container cta">
+      <div>
+        <h2>Need a plumber today?</h2>
+        <p>Call now or send us the details and we'll come back to you within one working day.</p>
+      </div>
+      <div class="cta__btns">
+        <a class="btn btn--accent" href="tel:+442476123456">Call 024 7612 3456</a>
+        <a class="btn btn--ghost" href="/contact">Send a message</a>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .section-head { max-width: 720px; }
+  .section-head h2 { margin-top: var(--s-2); }
+  .section-head .lede { margin-top: var(--s-3); }
+
+  .why {
+    background: var(--white);
+    border: 1px solid var(--line);
+    border-radius: var(--r-lg);
+    padding: var(--s-5);
+  }
+  .why__num {
+    display: inline-block;
+    color: var(--accent);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    margin-bottom: var(--s-2);
+  }
+
+  .areas {
+    list-style: none;
+    padding: 0;
+    margin-top: var(--s-5);
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-3);
+  }
+  .areas li {
+    background: var(--navy-50);
+    color: var(--navy-700);
+    border-radius: 999px;
+    padding: 0.4rem 0.9rem;
+    font-size: var(--fs-small);
+    font-weight: 600;
+  }
+
+  .testimonial { display: flex; flex-direction: column; gap: var(--s-3); height: 100%; }
+  .stars { color: var(--accent); letter-spacing: 0.15em; }
+  .testimonial blockquote {
+    margin: 0;
+    color: var(--ink);
+    font-style: italic;
+  }
+  .testimonial figcaption { color: var(--muted); font-size: var(--fs-small); }
+
+  .cta {
+    display: flex;
+    flex-direction: column;
+    gap: var(--s-5);
+    align-items: flex-start;
+  }
+  @media (min-width: 900px) {
+    .cta { flex-direction: row; align-items: center; justify-content: space-between; }
+  }
+  .cta__btns { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+</style>

@@ -1,0 +1,39 @@
+---
+interface Props {
+  query?: string;
+  title?: string;
+}
+const {
+  query = 'Coventry, UK',
+  title = 'Map showing our service area in Coventry',
+} = Astro.props;
+
+const src = `https://www.google.com/maps?q=${encodeURIComponent(query)}&z=13&output=embed`;
+---
+<div class="map">
+  <iframe
+    src={src}
+    title={title}
+    loading="lazy"
+    referrerpolicy="no-referrer-when-downgrade"
+    allowfullscreen
+  ></iframe>
+</div>
+
+<style>
+  .map {
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+    overflow: hidden;
+    border: 1px solid var(--line);
+    box-shadow: var(--shadow-sm);
+    background: var(--navy-50);
+  }
+  .map iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+  }
+</style>
